@@ -36,6 +36,7 @@ export async function updateResource(
     title: string;
     description: string;
     content: string;
+    outline: string;
   },
 ) {
   await getAuthenticatedUserId();

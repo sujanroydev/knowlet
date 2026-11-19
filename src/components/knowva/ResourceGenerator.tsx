@@ -273,6 +273,7 @@ export default function ResourceGenerator() {
         title: parsed.title,
         description: parsed.description,
         content: parsed.resource,
+        outline: unit.syllabus,
 
         type: slugify(type),
         target: slugify(unit.target),
@@ -300,6 +301,7 @@ export default function ResourceGenerator() {
               title: resource.title,
               description: resource.description,
               content: resource.content,
+              outline: resource.outline,
             }));
         } else {
           const value = await insertResource(resource);

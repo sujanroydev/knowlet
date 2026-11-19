@@ -66,6 +66,7 @@ export async function POST(req: NextRequest) {
       title,
       description,
       content,
+      outline: "",
       target: targetSlug,
       type: typeSlug,
       slug: targetSlug,

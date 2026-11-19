@@ -67,6 +67,7 @@ export interface NewResource {
   title: string;
   description: string;
   content: string;
+  outline: string;
   target: string;
   type: string;
   slug: string;
