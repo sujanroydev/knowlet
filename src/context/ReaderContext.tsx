@@ -105,7 +105,7 @@ export function ReaderProvider({ children }: { children: React.ReactNode }) {
   }
 
   useEffect(() => {
-    if (!resourceId) return;
+    if (!user || !resourceId) return;
 
     const currentResourceId = resourceId;
 
