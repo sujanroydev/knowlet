@@ -116,8 +116,6 @@ export async function resetUserPassword({
   otp: string;
   password: string;
 }) {
-  const userId = await getAuthenticatedUserId();
-
   if (!email || !otp || !password) {
     throw new Error("All fields are required");
   }
