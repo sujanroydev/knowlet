@@ -5,6 +5,7 @@ import Navigator from "@/components/library/Navigator";
 import { parseLibraryPath } from "@/utils/resource";
 import AIAssistant from "@/components/knowva/AIAssistant";
 import { getResourceByPath } from "@/db/resource";
+import { notFound } from "next/navigation";
 
 const BASE_URL = "https://knowlet.in";
 
@@ -106,6 +107,8 @@ export default async function Page({
   }
 
   const resource = await getResourceByPath(slug.join("/"));
+
+  if (!resource) notFound();
 
   const { level, subject } = parseLibraryPath(slug.join("/"));
   const url = `${BASE_URL}/library/${slug.join("/")}`;
