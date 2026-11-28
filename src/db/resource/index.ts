@@ -63,7 +63,7 @@ export async function getResourceByPath(path: string) {
 export async function getResourcesByPathPrefix(pathPrefix: string) {
   const { data, error } = await supabase
     .from("resources")
-    .select("id, target, path")
+    .select("id, target, outline, path")
     .like("path", `${pathPrefix}%`);
 
   if (error) throw error;

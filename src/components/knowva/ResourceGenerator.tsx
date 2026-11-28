@@ -384,6 +384,7 @@ export default function ResourceGenerator() {
 
           return {
             ...unit,
+            syllabus: unit.syllabus || existing?.outline || "",
             resourceId: existing?.id,
             exist: !!existing,
           };
