@@ -1,6 +1,15 @@
 import { DEFAULT_MODEL, ModelId } from "@/config/ai";
 import { Type } from "@google/genai";
-import { _generate } from "../../client";
+import { _generate, GenerationOutputLimitError } from "../../client";
+
+const MAX_QUESTIONS_CHUNK_LENGTH = 1500;
+const MIN_QUESTIONS_CHUNK_LENGTH = 200;
+
+type AnswersResult = {
+  title: string;
+  description: string;
+  resource: string;
+};
 
 export const createAnswersSchema = {
   type: Type.OBJECT,
@@ -23,11 +32,16 @@ export const createAnswersSchema = {
   required: ["title", "description", "resource"],
 };
 
-export function buildCreateAnswersPrompt(questions: string): string {
+export function buildCreateAnswersPrompt(
+  questions: string,
+  includeTitleHeading = true,
+): string {
   return `
 You are Knowva, Knowlet's AI learning assistant.
 
 Your task is to generate a complete, exam-ready set of answers for the questions provided below.
+
+${includeTitleHeading ? "" : "This is a continuation of a larger question set. Do not add an overall <h1> title to the resource; answer only the questions in this portion."}
 
 The provided questions already contain their marks. You MUST use the specified marks to determine the appropriate length, depth, and structure of each answer.
 
@@ -121,7 +135,7 @@ FIELD REQUIREMENTS
 - Write a short description of the generated answer set.
 - Keep it between 1-3 sentences.
 
-"questions":
+"resource":
 - Must contain ONLY valid HTML fragments.
 - Include all original questions and their answers.
 - Preserve the original organization and question order.
@@ -148,7 +162,7 @@ Preserve the original units, sections, and question grouping provided in the inp
 
 Use:
 
-<h1> for the overall question-set title.
+<h1> for the overall question-set title only in the first portion. Omit it from continuation portions.
 
 <h2> ONLY for the original top-level divisions:
 - Section A, Section B, Section C, etc.
@@ -388,6 +402,125 @@ ${questions}
 `;
 }
 
+function findChunkBoundary(text: string, maxLength: number): number {
+  const boundaryPatterns = [
+    /\n\s*\n/g,
+    /<\/(?:p|li|h[1-6]|tr)>\s*/gi,
+    /\r?\n/g,
+    /(?<=[.!?])\s+/g,
+    /\s+/g,
+  ];
+
+  for (const pattern of boundaryPatterns) {
+    let boundary = -1;
+
+    for (const match of text.slice(0, maxLength).matchAll(pattern)) {
+      boundary = match.index! + match[0].length;
+    }
+
+    if (boundary >= maxLength / 2) return boundary;
+  }
+
+  return maxLength;
+}
+
+export function splitQuestionsIntoChunks(
+  questions: string,
+  maxLength = MAX_QUESTIONS_CHUNK_LENGTH,
+): string[] {
+  if (questions.length <= maxLength) return [questions];
+
+  const chunks: string[] = [];
+  let remaining = questions;
+
+  while (remaining.length > maxLength) {
+    const boundary = findChunkBoundary(remaining, maxLength);
+    chunks.push(remaining.slice(0, boundary));
+    remaining = remaining.slice(boundary);
+  }
+
+  if (remaining) chunks.push(remaining);
+  return chunks;
+}
+
+function parseAnswersResult(response: string): AnswersResult {
+  let parsed: unknown;
+
+  try {
+    parsed = JSON.parse(response);
+  } catch {
+    throw new Error("The generated answer response was incomplete or invalid.");
+  }
+
+  if (
+    typeof parsed !== "object" ||
+    parsed === null ||
+    !("title" in parsed) ||
+    typeof parsed.title !== "string" ||
+    !("description" in parsed) ||
+    typeof parsed.description !== "string" ||
+    !("resource" in parsed) ||
+    typeof parsed.resource !== "string" ||
+    !parsed.resource.trim()
+  ) {
+    throw new Error("The generated answer response is missing required content.");
+  }
+
+  return {
+    title: parsed.title,
+    description: parsed.description,
+    resource: parsed.resource,
+  };
+}
+
+async function generateAnswersChunk(
+  questions: string,
+  model: ModelId,
+  includeTitleHeading: boolean,
+): Promise<AnswersResult[]> {
+  try {
+    const response = await _generate({
+      prompt: buildCreateAnswersPrompt(questions, includeTitleHeading),
+      schema: createAnswersSchema,
+      model,
+    });
+
+    if (typeof response !== "string") {
+      throw new Error("The generated answer response was invalid.");
+    }
+
+    return [parseAnswersResult(response)];
+  } catch (error) {
+    if (
+      !(error instanceof GenerationOutputLimitError) ||
+      questions.length <= MIN_QUESTIONS_CHUNK_LENGTH
+    ) {
+      throw error;
+    }
+
+    const subchunks = splitQuestionsIntoChunks(
+      questions,
+      Math.floor(questions.length / 2),
+    );
+
+    if (subchunks.length < 2) throw error;
+
+    const results: AnswersResult[] = [];
+
+    for (const [index, subchunk] of subchunks.entries()) {
+      results.push(
+        ...(await generateAnswersChunk(
+          subchunk,
+          model,
+          includeTitleHeading && index === 0,
+        )),
+      );
+    }
+
+    return results;
+  }
+}
+
 export async function generateAnswers({
   model = DEFAULT_MODEL,
   questions,
@@ -397,12 +530,26 @@ export async function generateAnswers({
   questions: string;
   stream?: boolean;
 }) {
-  const prompt = buildCreateAnswersPrompt(questions);
+  if (stream) {
+    return await _generate({
+      prompt: buildCreateAnswersPrompt(questions),
+      schema: createAnswersSchema,
+      model,
+      stream,
+    });
+  }
 
-  return await _generate({
-    prompt,
-    schema: createAnswersSchema,
-    model,
-    stream,
+  const chunks = splitQuestionsIntoChunks(questions);
+  const results: AnswersResult[] = [];
+
+  for (const [index, chunk] of chunks.entries()) {
+    results.push(
+      ...(await generateAnswersChunk(chunk, model, index === 0)),
+    );
+  }
+
+  return JSON.stringify({
+    ...results[0],
+    resource: results.map((result) => result.resource).join("\n"),
   });
 }

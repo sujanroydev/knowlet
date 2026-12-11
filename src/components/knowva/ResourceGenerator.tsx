@@ -48,6 +48,42 @@ type Unit = {
   error?: string;
 };
 
+type GeneratedResource = {
+  title: string;
+  description: string;
+  resource: string;
+};
+
+function parseGeneratedResource(generated: string): GeneratedResource {
+  let parsed: unknown;
+
+  try {
+    parsed = JSON.parse(generated);
+  } catch {
+    throw new Error("The generated response was incomplete or invalid.");
+  }
+
+  if (
+    typeof parsed !== "object" ||
+    parsed === null ||
+    !("title" in parsed) ||
+    typeof parsed.title !== "string" ||
+    !("description" in parsed) ||
+    typeof parsed.description !== "string" ||
+    !("resource" in parsed) ||
+    typeof parsed.resource !== "string" ||
+    !parsed.resource.trim()
+  ) {
+    throw new Error("The generated response is missing required content.");
+  }
+
+  return {
+    title: parsed.title,
+    description: parsed.description,
+    resource: parsed.resource,
+  };
+}
+
 const initialUnits: Unit[] = Array(5)
   .fill(null)
   .map((_, i) => ({
@@ -214,7 +250,8 @@ export default function ResourceGenerator() {
       );
 
       // generate
-      let generated;
+      let generated: unknown;
+      let generatedResource: GeneratedResource;
       try {
         const payload = {
           syllabus: unit.syllabus,
@@ -241,21 +278,27 @@ export default function ResourceGenerator() {
         if (typeof generated !== "string") {
           throw new Error("Invalid generation response");
         }
-      } catch {
+        generatedResource = parseGeneratedResource(generated);
+      } catch (error) {
         if (stopRequested.current) {
           break;
         }
 
+        const message =
+          error instanceof Error
+            ? error.message
+            : "Failed to generate this resource.";
+
         setUnits((units) =>
           units.map((unit, i) =>
-            i === index ? { ...unit, status: "failed" } : unit,
+            i === index
+              ? { ...unit, status: "failed", error: message }
+              : unit,
           ),
         );
 
         continue;
       }
-
-      const parsed = JSON.parse(generated);
 
       const path = buildResourcePath({
         level,
@@ -270,9 +313,9 @@ export default function ResourceGenerator() {
         subject_id: subjectId,
         paper_id: paperId,
 
-        title: parsed.title,
-        description: parsed.description,
-        content: parsed.resource,
+        title: generatedResource.title,
+        description: generatedResource.description,
+        content: generatedResource.resource,
         outline: unit.syllabus,
 
         type: slugify(type),

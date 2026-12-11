@@ -10,6 +10,15 @@ type GenerateOptions = {
   model?: ModelId;
 };
 
+export class GenerationOutputLimitError extends Error {
+  constructor() {
+    super(
+      "The AI response reached its output limit. Try generating a smaller portion at a time.",
+    );
+    this.name = "GenerationOutputLimitError";
+  }
+}
+
 export async function generate({
   prompt,
   model = DEFAULT_MODEL,
@@ -59,6 +68,14 @@ export async function _generate({
     if (!stream) {
       const response = await gemini.models.generateContent(payload);
 
+      if (
+        response.candidates?.some(
+          (candidate) => candidate.finishReason === "MAX_TOKENS",
+        )
+      ) {
+        throw new GenerationOutputLimitError();
+      }
+
       if (!response.text) throw new Error("Failed to generate response");
 
       return response.text.trim();
@@ -67,6 +84,8 @@ export async function _generate({
 
     return geminiStream;
   } catch (error: any) {
+    if (error instanceof GenerationOutputLimitError) throw error;
+
     const message =
       error instanceof Error
         ? error.message
