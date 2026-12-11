@@ -12,14 +12,14 @@ export const metadata: Metadata = {
     "Ask questions, explore concepts, and get AI-powered academic assistance with Knowva AI on Knowlet.",
 
   alternates: {
-    canonical: "https://knowlet.in/knowva",
+    canonical: "https://www.knowlet.in/knowva",
   },
 
   openGraph: {
     title: "Knowva AI | Knowlet",
     description:
       "AI-powered learning assistant for notes, concepts, and academic help on Knowlet.",
-    url: "https://knowlet.in/knowva",
+    url: "https://www.knowlet.in/knowva",
     siteName: "Knowlet",
     type: "website",
   },

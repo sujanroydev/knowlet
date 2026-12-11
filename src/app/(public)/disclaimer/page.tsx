@@ -7,14 +7,14 @@ export const metadata: Metadata = {
     "Read Knowlet's official disclaimer regarding its educational purpose, content accuracy, AI-generated information, and responsible use.",
 
   alternates: {
-    canonical: "https://knowlet.in/disclaimer",
+    canonical: "https://www.knowlet.in/disclaimer",
   },
 
   openGraph: {
     title: "Disclaimer | Knowlet",
     description:
       "Official disclaimer regarding the purpose, educational resources, and responsible use of Knowlet.",
-    url: "https://knowlet.in/disclaimer",
+    url: "https://www.knowlet.in/disclaimer",
     siteName: "Knowlet",
     type: "website",
   },
@@ -247,7 +247,7 @@ export default function DisclaimerPage() {
             <br />
             Email: knowlet.official@gmail.com
             <br />
-            Website: https://knowlet.in
+            Website: https://www.knowlet.in
           </p>
         </section>
       </div>

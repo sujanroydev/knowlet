@@ -6,7 +6,7 @@ export const updateLevels = schedules.task({
 
   run: async () => {
     try {
-      const url = "https://knowlet.in/api/automation/level-update";
+      const url = "https://www.knowlet.in/api/automation/level-update";
       const res = await fetch(url, {
         method: "POST",
         headers: {

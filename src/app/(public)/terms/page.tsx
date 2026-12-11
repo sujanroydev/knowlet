@@ -7,14 +7,14 @@ export const metadata: Metadata = {
     "Read the terms and conditions governing your use of Knowlet, including accounts, content, acceptable use, and our services.",
 
   alternates: {
-    canonical: "https://knowlet.in/terms",
+    canonical: "https://www.knowlet.in/terms",
   },
 
   openGraph: {
     title: "Terms and Conditions | Knowlet",
     description:
       "Terms and conditions governing the use of Knowlet and its services.",
-    url: "https://knowlet.in/terms",
+    url: "https://www.knowlet.in/terms",
     siteName: "Knowlet",
     type: "website",
   },
@@ -259,7 +259,7 @@ export default function TermsAndConditionsPage() {
           <p className="text-muted-foreground">
             Email: knowlet.official@gmail.com
             <br />
-            Website: https://knowlet.in
+            Website: https://www.knowlet.in
           </p>
         </section>
       </div>

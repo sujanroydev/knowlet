@@ -35,7 +35,7 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Knowlet",
-    url: "https://knowlet.in",
+    url: "https://www.knowlet.in",
     description:
       "Free study materials and educational resources for college students.",
   };

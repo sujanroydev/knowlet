@@ -8,14 +8,14 @@ export const metadata: Metadata = {
     "View your recently accessed notes, study materials, and learning resources on Knowlet.",
 
   alternates: {
-    canonical: "https://knowlet.in/history",
+    canonical: "https://www.knowlet.in/history",
   },
 
   openGraph: {
     title: "Reading History | Knowlet",
     description:
       "Track your recently viewed notes and study resources on Knowlet.",
-    url: "https://knowlet.in/history",
+    url: "https://www.knowlet.in/history",
     siteName: "Knowlet",
     type: "website",
   },

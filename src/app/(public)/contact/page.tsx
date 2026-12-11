@@ -35,11 +35,11 @@ export default function ContactPage() {
     name: "Contact Knowlet",
     description:
       "Contact Knowlet for questions, feedback, suggestions, or support.",
-    url: "https://knowlet.in/contact",
+    url: "https://www.knowlet.in/contact",
     isPartOf: {
       "@type": "WebSite",
       name: "Knowlet",
-      url: "https://knowlet.in/contact",
+      url: "https://www.knowlet.in/contact",
     },
   };
 

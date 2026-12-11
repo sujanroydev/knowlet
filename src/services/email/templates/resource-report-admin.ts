@@ -70,7 +70,7 @@ export function newResourceReportTemplate({
             "
           >
             <a
-              href="https://knowlet.in/dashboard/resources/update/${resourceId}"
+              href="https://www.knowlet.in/dashboard/resources/update/${resourceId}"
               style="
                 display: inline-block;
                 padding: 12px 20px;

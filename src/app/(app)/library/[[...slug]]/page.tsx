@@ -7,7 +7,7 @@ import AIAssistant from "@/components/knowva/AIAssistant";
 import { getResourceByPath } from "@/db/resource";
 import { notFound } from "next/navigation";
 
-const BASE_URL = "https://knowlet.in";
+const BASE_URL = "https://www.knowlet.in";
 
 function formatSlug(value: string) {
   return value.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());

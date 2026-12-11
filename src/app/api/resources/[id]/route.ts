@@ -62,7 +62,7 @@ export async function PUT(
           options: {
             body: "We've fixed the issue or updated the resource. Tap to view the latest version.",
             data: {
-              action_url: `https://knowlet.in/library/${path}`,
+              action_url: `https://www.knowlet.in/library/${path}`,
               type: "resource",
             },
           },

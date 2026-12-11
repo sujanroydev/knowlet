@@ -39,9 +39,9 @@ const defaultPreview = {
   body: "Important topics, quick notes & exam-focused questions ready for you.",
   image:
     "https://res.cloudinary.com/db975putk/image/upload/q_auto/f_auto/v1779595876/IMG_20260524_094028_cmlvb1.png",
-  icon: "https://knowlet.in/icons/android-chrome-192x192.png",
-  badge: "https://knowlet.in/icons/favicon-32x32.png",
-  action_url: "https://knowlet.in",
+  icon: "https://www.knowlet.in/icons/android-chrome-192x192.png",
+  badge: "https://www.knowlet.in/icons/favicon-32x32.png",
+  action_url: "https://www.knowlet.in",
 };
 
 export default function NotificationAdminPage() {

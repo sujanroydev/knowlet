@@ -3,15 +3,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["10.43.106.115"],
 
-  serverExternalPackages: [
-    "@sparticuz/chromium",
-    "puppeteer-core",
-  ],
+  serverExternalPackages: ["@sparticuz/chromium", "puppeteer-core"],
 
   outputFileTracingIncludes: {
-    "/api/resources/pdf/*": [
-      "node_modules/@sparticuz/chromium/bin/**/*",
-    ],
+    "/api/resources/pdf/*": ["node_modules/@sparticuz/chromium/bin/**/*"],
   },
 
   async redirects() {
@@ -31,48 +26,48 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/suhan/yt",
-        destination: "https://youtube.com/@currentscope5",
+        destination: "https://www.youtube.com/@currentscope5",
         permanent: true,
       },
 
       // developer
       {
         source: "/dev",
-        destination: "https://sujanroy.in",
+        destination: "https://www.sujanroy.in",
         permanent: true,
       },
       {
         source: "/dev/github",
-        destination: "https://github.com/sujanroydev",
+        destination: "https://www.github.com/sujanroydev",
         permanent: true,
       },
       {
         source: "/dev/linkedin",
-        destination: "https://linkedin.com/in/sujanroydev",
+        destination: "https://www.linkedin.com/in/sujanroydev",
         permanent: true,
       },
       {
         source: "/dev/facebook",
-        destination: "https://facebook.com/sujanroydev",
+        destination: "https://www.facebook.com/sujanroydev",
         permanent: true,
       },
 
       // github issues
       {
         source: "/issue",
-        destination: "https://github.com/sujanroydev/Knowlet/issues",
+        destination: "https://www.github.com/sujanroydev/Knowlet/issues",
         permanent: true,
       },
 
       // other
       {
         source: "/youtube",
-        destination: "https://youtube.com/@knowletofficial",
+        destination: "https://www.youtube.com/@knowletofficial",
         permanent: true,
       },
       {
         source: "/facebook",
-        destination: "https://facebook.com/@knowletofficial",
+        destination: "https://www.facebook.com/@knowletofficial",
         permanent: true,
       },
     ];

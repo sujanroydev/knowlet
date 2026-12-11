@@ -11,14 +11,14 @@ export const metadata: Metadata = {
     "Manage your Knowlet profile, account settings, and personal learning preferences.",
 
   alternates: {
-    canonical: "https://knowlet.in/profile",
+    canonical: "https://www.knowlet.in/profile",
   },
 
   openGraph: {
     title: "Your Profile | Knowlet",
     description:
       "Manage your account and personal learning preferences on Knowlet.",
-    url: "https://knowlet.in/profile",
+    url: "https://www.knowlet.in/profile",
     siteName: "Knowlet",
     type: "website",
   },

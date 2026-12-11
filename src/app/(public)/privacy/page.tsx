@@ -7,14 +7,14 @@ export const metadata: Metadata = {
     "Read Knowlet's Privacy Policy to understand how we collect, use, store, and protect personal information and user content.",
 
   alternates: {
-    canonical: "https://knowlet.in/privacy",
+    canonical: "https://www.knowlet.in/privacy",
   },
 
   openGraph: {
     title: "Privacy Policy | Knowlet",
     description:
       "Learn how Knowlet collects, uses, stores, and protects user information.",
-    url: "https://knowlet.in/privacy",
+    url: "https://www.knowlet.in/privacy",
     siteName: "Knowlet",
     type: "website",
   },
@@ -307,7 +307,7 @@ export default function PrivacyPage() {
           <p className="text-muted-foreground">
             Email: knowlet.official@gmail.com
             <br />
-            Website: https://knowlet.in
+            Website: https://www.knowlet.in
           </p>
         </section>
       </div>

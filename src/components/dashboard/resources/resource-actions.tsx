@@ -26,7 +26,7 @@ export default function ResourceActions({
     const { error, path } = await res.json();
     setLoading(false);
 
-    const url = `https://knowlet.in/library/${path}`;
+    const url = `https://www.knowlet.in/library/${path}`;
 
     if (error) {
       toast.info(
@@ -91,7 +91,7 @@ export default function ResourceActions({
 
     if (!res.ok) return;
 
-    const url = `https://knowlet.in/library/${path}`;
+    const url = `https://www.knowlet.in/library/${path}`;
 
     toast.success("Resource Updated Successfully.", {
       description: "The resource is live and ready to view.",

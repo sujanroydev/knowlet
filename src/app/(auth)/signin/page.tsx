@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     "Sign in to your Knowlet account to access bookmarks, history, and personalized study resources.",
 
   alternates: {
-    canonical: "https://knowlet.in/signin",
+    canonical: "https://www.knowlet.in/signin",
   },
 
   robots: {

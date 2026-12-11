@@ -1,7 +1,7 @@
 import { escapeHtml } from "@/utils/escape-html";
 
 export function invitationToKnowletTemplate(name = "there") {
-  const website = "https://knowlet.in";
+  const website = "https://www.knowlet.in";
   const year = new Date().getFullYear();
 
   return `

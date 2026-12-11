@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
 
-    sitemap: "https://knowlet.in/sitemap.xml",
+    sitemap: "https://www.knowlet.in/sitemap.xml",
   };
 }

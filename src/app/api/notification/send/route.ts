@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
       icon: icon || "/icons/android-chrome-192x192.png",
       badge: badge || "/icons/favicon-32x32.png",
       tag: tag || undefined,
-      data: { action_url: action_url || "https://knowlet.in" },
+      data: { action_url: action_url || "https://www.knowlet.in" },
     };
 
     const subscriptions: Subscription[] = (

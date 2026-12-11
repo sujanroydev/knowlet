@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "Reset your Knowlet account password and regain access to your study resources and bookmarks.",
 
   alternates: {
-    canonical: "https://knowlet.in/forgot-password",
+    canonical: "https://www.knowlet.in/forgot-password",
   },
 
   robots: {

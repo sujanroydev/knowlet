@@ -7,14 +7,14 @@ export const metadata: Metadata = {
     "Learn about Knowlet, an independent learning platform built to help students access, organize, and understand academic resources with a simple and modern experience.",
 
   alternates: {
-    canonical: "https://knowlet.in/about",
+    canonical: "https://www.knowlet.in/about",
   },
 
   openGraph: {
     title: "About Knowlet",
     description:
       "Learn about Knowlet, its mission, features, development, technology, and AI-powered learning tools.",
-    url: "https://knowlet.in/about",
+    url: "https://www.knowlet.in/about",
     siteName: "Knowlet",
     type: "website",
   },
@@ -39,11 +39,11 @@ export default function AboutPage() {
     name: "About Knowlet",
     description:
       "Learn more about Knowlet, a free educational platform providing study materials and learning resources for college students.",
-    url: `https://knowlet.in/about`,
+    url: `https://www.knowlet.in/about`,
     isPartOf: {
       "@type": "WebSite",
       name: "Knowlet",
-      url: "https://knowlet.in/about",
+      url: "https://www.knowlet.in/about",
     },
   };
 
@@ -220,7 +220,7 @@ export default function AboutPage() {
               <span className="font-semibold">5 December 2025</span> under the
               domain{" "}
               <a
-                href="https://knowlet.in"
+                href="https://www.knowlet.in"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-primary font-semibold underline hover:opacity-80"
@@ -258,7 +258,7 @@ export default function AboutPage() {
 
             <div className="mt-5 flex flex-wrap gap-4 text-primary font-medium">
               <a
-                href="https://sujanroy.in"
+                href="https://www.sujanroy.in"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:underline"
@@ -267,7 +267,7 @@ export default function AboutPage() {
               </a>
 
               <a
-                href="https://github.com/sujanroydev"
+                href="https://www.github.com/sujanroydev"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:underline"

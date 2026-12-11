@@ -7,13 +7,13 @@ export const metadata: Metadata = {
     "Get help with using Knowlet, accessing study materials, managing bookmarks, and navigating the platform.",
 
   alternates: {
-    canonical: "https://knowlet.in/help",
+    canonical: "https://www.knowlet.in/help",
   },
 
   openGraph: {
     title: "Help Center | Knowlet",
     description: "Support and guidance for using Knowlet effectively.",
-    url: "https://knowlet.in/help",
+    url: "https://www.knowlet.in/help",
     siteName: "Knowlet",
     type: "website",
   },

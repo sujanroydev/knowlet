@@ -1,7 +1,7 @@
 import { getSitemapResources } from "@/db/resource";
 import type { MetadataRoute } from "next";
 
-const baseUrl = "https://knowlet.in";
+const baseUrl = "https://www.knowlet.in";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Static pages

@@ -94,7 +94,7 @@ export async function POST(req: NextRequest) {
         options: {
           body: `New ${target} ${type} ${type.endsWith("s") ? "are" : "is"} now available.`,
           data: {
-            action_url: `https://knowlet.in/library/${path}`,
+            action_url: `https://www.knowlet.in/library/${path}`,
             type: "resource",
           },
         },

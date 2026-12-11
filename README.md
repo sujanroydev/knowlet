@@ -6,7 +6,7 @@
 
 ### Built with Next.js, Supabase & Modern Web Technologies
 
-🌐 https://knowlet.in
+🌐 https://www.knowlet.in
 
 </div>
 
@@ -203,7 +203,7 @@ Secure OTP reset flow support.
 ## 1️⃣ Clone Repository
 
 ```bash
-git clone https://github.com/sujanroydev/knowlet.git
+git clone https://www.github.com/sujanroydev/knowlet.git
 ```
 
 ---
@@ -431,9 +431,9 @@ This project is licensed under the MIT License.
 
 # 👨‍💻 Developer
 
-Developed by **Sujan Roy** https://sujanroy.in
+Developed by **Sujan Roy** https://www.sujanroy.in
 
-🌐 https://knowlet.in
+🌐 https://www.knowlet.in
 
 ---
 
@@ -453,4 +453,4 @@ If you like the project:
 
 For support, suggestions, or collaboration:
 
-🌐 https://knowlet.in
+🌐 https://www.knowlet.in
