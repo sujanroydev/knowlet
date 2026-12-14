@@ -6,7 +6,9 @@ export const AI_MODELS = {
   GEMINI_3_1_FLASH_LITE: "gemini-3.1-flash-lite",
 } as const;
 
-export type ModelId = (typeof AI_MODELS)[keyof typeof AI_MODELS];
+export type PresetModelId = (typeof AI_MODELS)[keyof typeof AI_MODELS];
+
+export type ModelId = PresetModelId | (string & {});
 
 export type ModelOption = ModelId;
 
@@ -39,3 +41,8 @@ export const MODELS = [
     premium: false,
   },
 ] as const;
+
+export function isPremiumModel(model: string): boolean {
+  const preset = MODELS.find((m) => m.value === model);
+  return preset ? preset.premium : true;
+}

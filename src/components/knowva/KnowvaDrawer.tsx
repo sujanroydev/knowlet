@@ -12,6 +12,7 @@ import {
   MoreHorizontal,
   Trash2,
   Pin,
+  KeyRound,
 } from "lucide-react";
 
 import Drawer from "@/components/ui/Drawer";
@@ -26,7 +27,7 @@ export default function KnowvaDrawer() {
   const menuRef = useRef<HTMLDivElement>(null);
 
   const { open, setOpen } = useDrawer();
-  const { chats, chatId } = useKnowva();
+  const { chats, chatId, hasCustomApiKey, setIsApiKeyModalOpen } = useKnowva();
 
   const {
     loadChat,
@@ -225,6 +226,26 @@ export default function KnowvaDrawer() {
           <FilePlus2 size={18} />
           <span>Generate Resource</span>
         </Link>
+
+        <button
+          type="button"
+          onClick={() => {
+            setOpen(false);
+            setIsApiKeyModalOpen(true);
+          }}
+          className="mt-1 flex w-full items-center justify-between rounded-lg px-3 py-2 text-sm transition hover:bg-accent"
+        >
+          <span className="flex items-center gap-3">
+            <KeyRound size={18} />
+            <span>Custom Gemini API</span>
+          </span>
+
+          {hasCustomApiKey && (
+            <span className="rounded-full bg-green-500/15 px-2 py-0.5 text-[10px] font-medium text-green-600 dark:text-green-400">
+              Active
+            </span>
+          )}
+        </button>
       </nav>
 
       {/* Footer */}

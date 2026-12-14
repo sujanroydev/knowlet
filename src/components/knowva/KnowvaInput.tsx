@@ -22,6 +22,7 @@ export default function KnowvaInput() {
     parentMessageId,
     mode,
     model,
+    customApiKey,
     isResponding,
 
     setChatId,
@@ -97,16 +98,28 @@ export default function KnowvaInput() {
       const res = await authFetch("/api/knowva/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text, mode, model, chatId: currentChatId }),
+        body: JSON.stringify({
+          text,
+          mode,
+          model,
+          chatId: currentChatId,
+          apiKey: customApiKey,
+        }),
         signal,
       });
 
       if (!res.ok || !res.body) {
-        const { type, error } = await res.json();
+        const data = await res.json().catch(() => ({}));
+        const { type, error } = data as { type?: string; error?: string };
 
-        if (type === "rate_limit") throw new Error(error);
+        if (
+          (type === "rate_limit" || type === "invalid_api_key") &&
+          error
+        ) {
+          throw new Error(error);
+        }
 
-        throw new Error("Response Failed");
+        throw new Error(error || "Response Failed");
       }
 
       const reader = res.body.getReader();
@@ -193,7 +206,7 @@ export default function KnowvaInput() {
   };
 
   const updateChatTitle = async (chatId: string, message: string) => {
-    const generatedTitle = await generateChatTitle(message);
+    const generatedTitle = await generateChatTitle(message, customApiKey);
     const chat = await renameChat(chatId, generatedTitle);
     setChats((prev) => [...(chat ? [chat] : []), ...prev]);
   };

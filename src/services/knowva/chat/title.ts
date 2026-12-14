@@ -1,6 +1,9 @@
 import { generate } from "@/services/knowva";
 
-export async function generateChatTitle(message: string): Promise<string> {
+export async function generateChatTitle(
+  message: string,
+  apiKey?: string,
+): Promise<string> {
   const prompt = `
 Generate a short chat title.
 
@@ -15,7 +18,7 @@ ${message}
 `;
 
   try {
-    return await generate({ prompt });
+    return await generate({ prompt, apiKey });
   } catch (error) {
     console.error("Failed to generate chat title:", error);
 

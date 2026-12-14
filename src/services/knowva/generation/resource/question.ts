@@ -473,10 +473,12 @@ export async function generateQuestions({
   model = DEFAULT_MODEL,
   syllabus,
   stream = false,
+  apiKey,
 }: {
   model?: ModelId;
   syllabus: string;
   stream?: boolean;
+  apiKey?: string;
 }) {
   const prompt = buildCreateQuestionsPrompt(syllabus);
 
@@ -485,5 +487,6 @@ export async function generateQuestions({
     schema: createQuestionsSchema,
     model,
     stream,
+    apiKey,
   });
 }

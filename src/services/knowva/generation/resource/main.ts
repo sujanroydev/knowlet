@@ -269,10 +269,12 @@ export async function generateResource({
   model = DEFAULT_MODEL,
   syllabus,
   stream = false,
+  apiKey,
 }: {
   model?: ModelId;
   syllabus: string;
   stream?: boolean;
+  apiKey?: string;
 }) {
   const prompt = buildCreateResourcePrompt(syllabus);
 
@@ -281,5 +283,6 @@ export async function generateResource({
     schema: createResourceSchema,
     model,
     stream,
+    apiKey,
   });
 }

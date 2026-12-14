@@ -11,6 +11,7 @@ interface Props {
   model?: ModelId;
   syllabus: string;
   stream?: boolean;
+  apiKey?: string;
 }
 
 export async function generateResource(props: Props) {
@@ -25,6 +26,7 @@ export async function generateAnswers(props: {
   model?: ModelId;
   questions: string;
   stream?: boolean;
+  apiKey?: string;
 }) {
   return _generateAnswers(props);
 }

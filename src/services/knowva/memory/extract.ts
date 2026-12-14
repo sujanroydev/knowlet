@@ -16,6 +16,7 @@ export interface Memory {
 
 export async function extractMemories(
   message: string,
+  apiKey?: string,
 ): Promise<Memory[]> {
   const prompt = `
 Extract long-term memories from this message.
@@ -55,7 +56,7 @@ ${message}
 `;
 
   try {
-    const result = await generate({ prompt });
+    const result = await generate({ prompt, apiKey });
 
     return JSON.parse(result) as Memory[];
   } catch (error) {

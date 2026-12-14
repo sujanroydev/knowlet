@@ -6,6 +6,7 @@ import { ReaderProvider } from "./ReaderContext";
 import { KnowvaProvider } from "./KnowvaContext";
 import { DrawerProvider } from "./DrawerContext";
 import { ThemeProvider } from "./ThemeContext";
+import CustomGeminiApiModal from "@/components/knowva/CustomGeminiApiModal";
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
   return (
@@ -14,7 +15,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         <HeaderProvider>
           <ReaderProvider>
             <KnowvaProvider>
-              <DrawerProvider>{children}</DrawerProvider>
+              <DrawerProvider>
+                {children}
+                <CustomGeminiApiModal />
+              </DrawerProvider>
             </KnowvaProvider>
           </ReaderProvider>
         </HeaderProvider>

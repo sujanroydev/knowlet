@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 
+import { DEFAULT_MODEL, isPremiumModel } from "@/config/ai";
 import { authGate } from "@/lib/auth/authGate";
 import { buildDefaultPrompt } from "@/services/knowva/generation/default";
 import { generateStream, extractMemories } from "@/services/knowva";
@@ -10,7 +11,7 @@ import { generatePrompt } from "@/services/knowva/generation";
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { text, mode, model, chatId } = body;
+    const { text, mode, model, chatId, apiKey } = body;
 
     if (!text) {
       return new Response(
@@ -22,9 +23,23 @@ export async function POST(req: NextRequest) {
     const { ok, res, payload } = await authGate(req);
     if (!ok || !payload) return res;
 
+    const customApiKey =
+      typeof apiKey === "string" && apiKey.trim() ? apiKey.trim() : undefined;
+
+    const requestedModel =
+      typeof model === "string" && model.trim() ? model.trim() : DEFAULT_MODEL;
+
+    // Non-admin users can only use premium/custom models when supplying their own API key.
+    const effectiveModel =
+      customApiKey ||
+      payload.role === "admin" ||
+      !isPremiumModel(requestedModel)
+        ? requestedModel
+        : DEFAULT_MODEL;
+
     void (async () => {
       try {
-        const memories = await extractMemories(text);
+        const memories = await extractMemories(text, customApiKey);
         await createMemories(memories, payload.user_id);
       } catch (error) {
         console.error("Memory extraction failed:", error);
@@ -63,7 +78,12 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const stream = await generateStream({ prompt, mode, model });
+    const stream = await generateStream({
+      prompt,
+      mode,
+      model: effectiveModel,
+      apiKey: customApiKey,
+    });
 
     return new Response(stream, {
       headers: {
@@ -73,11 +93,29 @@ export async function POST(req: NextRequest) {
     });
   } catch (err) {
     const message = (err as any).message || "";
+    const lowerMessage = message.toLowerCase();
+
+    if (
+      lowerMessage.includes("api_key_invalid") ||
+      lowerMessage.includes("api key not valid") ||
+      lowerMessage.includes("permission_denied") ||
+      lowerMessage.includes("401") ||
+      lowerMessage.includes("403")
+    ) {
+      return new Response(
+        JSON.stringify({
+          type: "invalid_api_key",
+          error:
+            "Invalid Gemini API key or insufficient permissions. Please check your API key.",
+        }),
+        { status: 400, headers: corsHeaders() },
+      );
+    }
 
     if (
       message.includes("429") ||
-      message.toLowerCase().includes("quota") ||
-      message.toLowerCase().includes("too many requests")
+      lowerMessage.includes("quota") ||
+      lowerMessage.includes("too many requests")
     ) {
       const waitTime = extractRetryTime(message);
       return new Response(

@@ -1,4 +1,4 @@
-import { gemini } from "@/lib/gemini";
+import { getGeminiClient } from "@/lib/gemini";
 import { DEFAULT_MODEL, ModelId } from "@/config/ai";
 import { quizSchema } from "./generation/quiz";
 import { createResourceSchema } from "./generation/resource";
@@ -8,6 +8,7 @@ type GenerateOptions = {
   prompt: string;
   mode?: Mode;
   model?: ModelId;
+  apiKey?: string;
 };
 
 export class GenerationOutputLimitError extends Error {
@@ -22,9 +23,11 @@ export class GenerationOutputLimitError extends Error {
 export async function generate({
   prompt,
   model = DEFAULT_MODEL,
+  apiKey,
 }: GenerateOptions): Promise<string> {
   try {
-    const response = await gemini.models.generateContent({
+    const client = getGeminiClient(apiKey);
+    const response = await client.models.generateContent({
       model,
       contents: prompt,
     });
@@ -47,13 +50,16 @@ export async function _generate({
   schema,
   model = DEFAULT_MODEL,
   stream = false,
+  apiKey,
 }: {
   prompt: string;
   schema?: any;
   model?: ModelId;
   stream?: boolean;
+  apiKey?: string;
 }) {
   try {
+    const client = getGeminiClient(apiKey);
     const payload = {
       model,
       contents: prompt,
@@ -66,7 +72,7 @@ export async function _generate({
     };
 
     if (!stream) {
-      const response = await gemini.models.generateContent(payload);
+      const response = await client.models.generateContent(payload);
 
       if (
         response.candidates?.some(
@@ -80,7 +86,7 @@ export async function _generate({
 
       return response.text.trim();
     }
-    const geminiStream = await gemini.models.generateContentStream(payload);
+    const geminiStream = await client.models.generateContentStream(payload);
 
     return geminiStream;
   } catch (error: any) {
@@ -99,6 +105,7 @@ export async function generateStream({
   prompt,
   mode = "chat",
   model = DEFAULT_MODEL,
+  apiKey,
 }: GenerateOptions): Promise<ReadableStream<any>> {
   const responseSchema = {
     quiz: quizSchema,
@@ -114,6 +121,7 @@ export async function generateStream({
     prompt,
     schema,
     model,
+    apiKey,
   });
 }
 
@@ -121,13 +129,16 @@ export async function _generateStream({
   prompt,
   schema,
   model = DEFAULT_MODEL,
+  apiKey,
 }: {
   prompt: string;
   schema?: any;
   model?: ModelId;
+  apiKey?: string;
 }): Promise<ReadableStream<any>> {
   try {
-    const stream = await gemini.models.generateContentStream({
+    const client = getGeminiClient(apiKey);
+    const stream = await client.models.generateContentStream({
       model,
       contents: prompt,
       config: schema

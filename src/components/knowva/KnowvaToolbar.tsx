@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 
 import { Mode } from "@/types/knowva";
 import { useKnowva } from "@/context/KnowvaContext";
+import { CustomApiKeyButton } from "./CustomApiKeyButton";
 
 export default function KnowvaToolbar() {
   const pathname = usePathname();
@@ -32,6 +33,8 @@ export default function KnowvaToolbar() {
           {m}
         </button>
       ))}
+
+      <CustomApiKeyButton variant="toolbar" />
     </div>
   );
 }

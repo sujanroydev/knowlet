@@ -477,12 +477,14 @@ async function generateAnswersChunk(
   questions: string,
   model: ModelId,
   includeTitleHeading: boolean,
+  apiKey?: string,
 ): Promise<AnswersResult[]> {
   try {
     const response = await _generate({
       prompt: buildCreateAnswersPrompt(questions, includeTitleHeading),
       schema: createAnswersSchema,
       model,
+      apiKey,
     });
 
     if (typeof response !== "string") {
@@ -513,6 +515,7 @@ async function generateAnswersChunk(
           subchunk,
           model,
           includeTitleHeading && index === 0,
+          apiKey,
         )),
       );
     }
@@ -525,10 +528,12 @@ export async function generateAnswers({
   model = DEFAULT_MODEL,
   questions,
   stream = false,
+  apiKey,
 }: {
   model?: ModelId;
   questions: string;
   stream?: boolean;
+  apiKey?: string;
 }) {
   if (stream) {
     return await _generate({
@@ -536,6 +541,7 @@ export async function generateAnswers({
       schema: createAnswersSchema,
       model,
       stream,
+      apiKey,
     });
   }
 
@@ -544,7 +550,7 @@ export async function generateAnswers({
 
   for (const [index, chunk] of chunks.entries()) {
     results.push(
-      ...(await generateAnswersChunk(chunk, model, index === 0)),
+      ...(await generateAnswersChunk(chunk, model, index === 0, apiKey)),
     );
   }
 

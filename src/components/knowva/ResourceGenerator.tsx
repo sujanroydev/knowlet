@@ -24,6 +24,7 @@ import {
   updateResource,
 } from "@/actions/resource";
 
+import { CustomApiKeyButton } from "./CustomApiKeyButton";
 import { ModelSelector } from "./ModelSelector";
 import ResourceDetails from "../dashboard/resources/resource-details";
 
@@ -110,7 +111,7 @@ export default function ResourceGenerator() {
   >([]);
 
   const { details } = useResourceEditor();
-  const { model } = useKnowva();
+  const { model, customApiKey } = useKnowva();
 
   const stopRequested = useRef(false);
 
@@ -256,6 +257,7 @@ export default function ResourceGenerator() {
         const payload = {
           syllabus: unit.syllabus,
           model,
+          apiKey: customApiKey,
         };
 
         if (type === "Questions") {
@@ -266,6 +268,7 @@ export default function ResourceGenerator() {
           generated = await generateAnswers({
             questions: unit.syllabus,
             model,
+            apiKey: customApiKey,
           });
         } else {
           toast.info("This type of generation is not supported");
@@ -484,7 +487,10 @@ export default function ResourceGenerator() {
             </p>
           </div>
 
-          <ModelSelector />
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            <CustomApiKeyButton />
+            <ModelSelector align="right" />
+          </div>
         </div>
 
         {/* Details */}

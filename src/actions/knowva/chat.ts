@@ -11,8 +11,8 @@ import {
 } from "@/db/knowva/chat";
 import { getAuthenticatedUserId } from "@/lib/auth/getAuthenticatedUserId";
 
-export async function generateChatTitle(message: string) {
-  return await _generateChatTitle(message);
+export async function generateChatTitle(message: string, apiKey?: string) {
+  return await _generateChatTitle(message, apiKey);
 }
 
 export async function newChat() {
